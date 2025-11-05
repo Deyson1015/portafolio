@@ -1,0 +1,62 @@
+.custom-cursor {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--primary-green);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: 
+    width 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+    height 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 0.3s ease,
+    opacity 0.3s ease;
+  opacity: 0.6;
+  backdrop-filter: blur(2px);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+.custom-cursor.cursor-hover {
+  width: 64px;
+  height: 64px;
+  border-color: var(--secondary-green);
+  opacity: 0.9;
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+  background: rgba(0, 255, 136, 0.1);
+}
+
+.custom-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--primary-green);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: 
+    transform 0.15s cubic-bezier(0.23, 1, 0.32, 1),
+    width 0.3s ease,
+    height 0.3s ease;
+  box-shadow: 
+    0 0 10px var(--primary-green),
+    0 0 20px rgba(0, 255, 136, 0.5);
+}
+
+.custom-cursor.cursor-hover + .custom-cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--secondary-green);
+  box-shadow: 
+    0 0 15px var(--secondary-green),
+    0 0 30px rgba(0, 204, 102, 0.6);
+}
+
+/* Ocultar en dispositivos táctiles */
+@media (hover: none) and (pointer: coarse) {
+  .custom-cursor,
+  .custom-cursor-dot {
+    display: none;
+  }
+}

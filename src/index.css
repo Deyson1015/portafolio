@@ -1,18 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.6;
   font-weight: 400;
 
   color-scheme: dark;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
   background-color: #0a0a0a;
 
   --primary-green: #00ff88;
   --secondary-green: #00cc66;
+  --accent-blue: #00d4ff;
   --dark-bg: #0a0a0a;
   --darker-bg: #050505;
-  --text-color: rgba(255, 255, 255, 0.9);
-  --text-muted: rgba(255, 255, 255, 0.6);
+  --card-bg: rgba(15, 15, 15, 0.8);
+  --text-color: rgba(255, 255, 255, 0.95);
+  --text-muted: rgba(255, 255, 255, 0.65);
+  --text-subtle: rgba(255, 255, 255, 0.5);
+  
+  --gradient-primary: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+  --gradient-accent: linear-gradient(135deg, var(--primary-green), var(--accent-blue));
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 30px rgba(0, 255, 136, 0.3);
+  --shadow-glow-lg: 0 0 50px rgba(0, 255, 136, 0.4);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -20,11 +34,22 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Cursor personalizado global */
+* {
+  cursor: none;
+}
+
+a, button, input, textarea, select {
+  cursor: none !important;
+}
+
 a {
   font-weight: 500;
   color: var(--primary-green);
   text-decoration: inherit;
+  transition: color 0.3s ease;
 }
+
 a:hover {
   color: var(--secondary-green);
 }
@@ -35,6 +60,36 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Gradiente animado de fondo */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(0, 255, 136, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(0, 204, 102, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(0, 255, 136, 0.02) 0%, transparent 50%);
+  animation: gradient-shift 20s ease infinite;
+  z-index: -1;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(5%, 5%) rotate(120deg);
+  }
+  66% {
+    transform: translate(-5%, 5%) rotate(240deg);
+  }
 }
 
 h1 {
@@ -51,17 +106,72 @@ button {
   font-family: inherit;
   background-color: var(--darker-bg);
   color: var(--text-color);
-  cursor: pointer;
+  cursor: none;
   transition: all 0.25s;
 }
+
 button:hover {
   border-color: var(--primary-green);
   background-color: var(--primary-green);
   color: var(--dark-bg);
 }
+
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* Efectos de glassmorphism mejorados */
+.glass-effect {
+  background: rgba(15, 15, 15, 0.75);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(0, 255, 136, 0.15);
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+/* Animaciones globales mejoradas */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 255, 136, 0.6);
+  }
+}
+
+/* Scrollbar mejorado */
+::-webkit-scrollbar {
+  width: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--darker-bg);
+  border-left: 1px solid rgba(0, 255, 136, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-primary);
+  border-radius: 10px;
+  border: 2px solid var(--darker-bg);
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--secondary-green), var(--primary-green));
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
 }
 
 /* Forzar tema oscuro */
@@ -75,5 +185,12 @@ button:focus-visible {
   }
   button {
     background-color: var(--darker-bg);
+  }
+}
+
+/* Desactivar cursor personalizado en móviles */
+@media (hover: none) and (pointer: coarse) {
+  * {
+    cursor: auto !important;
   }
 }
